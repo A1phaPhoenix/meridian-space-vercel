@@ -1,0 +1,18 @@
+# Spacecraft Pose — Frame 001
+# Model: Pose-ResNet50 hybrid  (IMC-AIPU INT8 backbone + Jetson GPU FP16 heads)
+# Dataset: SPIN synthetic  |  Inference: ODIN v0 (Jetson Orin Nano 4GB + Axelera Metis M.2)
+# Note: pose values are representative synthetic outputs for illustration.
+
+translation_m:
+  x: -2.140
+  y: +0.830
+  z: +24.700
+
+rotation_quaternion:
+  qw: +0.809
+  qx: -0.232
+  qy: +0.443
+  qz: +0.311
+
+# ||q|| = 1.000637  (should be ~1.000)
+# distance_m = 24.70  (z-component as proxy for camera-to-target distance)

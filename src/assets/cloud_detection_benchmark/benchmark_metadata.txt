@@ -1,0 +1,37 @@
+# Cloud Detection Benchmark — ODIN v0
+# Sentinel-2A tile T44PLV · 16% cloud cover
+# Model: DTACSNet-CD (U-Net + MobileNetV2)
+# Hardware: Jetson Orin Nano 8GB + Axelera Metis M.2 (IMC-AIPU)
+# Run at PM0 (15 W system power mode)
+
+dataset:
+  satellite:      Sentinel-2A
+  tile:           T44PLV
+  resolution:     10 m/px
+  full_scene_px:  10980 x 10980  (120 megapixels)
+  cloud_cover:    16%
+  tile_size:      512 x 512 px
+  n_tiles:        ~462 inference calls for full scene
+
+results:
+  scene_processing_s:     29.88     # Odin v0
+  scene_processing_s_ref: 60.34     # Jetson only baseline
+  speedup:                2.1x
+  system_power_w:         10.1
+  system_power_w_ref:     14.4
+  power_reduction_pct:    29.9
+  inference_rate_it_s:    94
+  inference_rate_ref:     42
+  accuracy_f2:            0.79      # Odin v0 (INT8)
+  accuracy_f2_ref:        0.81      # FP32 baseline
+  f2_delta:               -0.02     # negligible
+  jitter_sigma_ms:        0.31
+  jitter_sigma_ms_ref:    0.64
+
+images:
+  original_clean.jpg:     Sentinel-2 RGB composite, swath-edge cropped (1329x1329)
+  cloud_mask.jpg:         DTACSNet-CD output — red=cloud, green=clear
+  reconstructed_clean.jpg: Cloud-removed scene (temporal/spatial reconstruction)
+
+note: Images cropped to remove satellite swath edge (no-data diagonal).
+      Crop window: x=501:1830, y=0:1329 from original 1830x1830 tile.
